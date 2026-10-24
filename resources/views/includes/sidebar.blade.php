@@ -9,7 +9,7 @@
             </div>
             <div class="navbar-header">
                 <span class="navbar-company">
-                    Company Name
+                    {{ session('company_name') }}
                 </span>
             </div>
             <ul class="nav navbar-nav navbar-right">

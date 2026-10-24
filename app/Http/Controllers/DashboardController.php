@@ -12,15 +12,17 @@ class DashboardController extends Controller
 {
     public function dashboard(){
 		$dep_type = array();
+		$company_code = session('company_code');
 		$result = DB::table('admin.dept_type_master')
 			->select('dept_code', 'dept_type')
-			->where('company_code','COMP001')
+			->where('company_code',$company_code)
 			->get();
 		if(COUNT($result) > 0){
 			foreach($result AS $row){
 				$dep_type[] = $row;
 			}
 		}
+			
         return view('dashboard/dashboard', compact('dep_type'));
     }
 

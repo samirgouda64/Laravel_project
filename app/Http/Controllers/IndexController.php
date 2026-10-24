@@ -57,6 +57,14 @@ class IndexController extends Controller
             Session::put('display_name', $user->display_name);
             Session::put('profile_image_url', $user->profile_image_url);
 
+            $company = DB::table('company.company_master')
+                ->where('company_code', $user->company_code)
+                ->first();
+
+            Session::put([
+                'company_name' => $company->company_name
+            ]);
+
             if($role_code == 'RLHR'){
                 $url = 'hr/dashboard';
             } else if($role_code == 'RLEMPLOYEE'){
